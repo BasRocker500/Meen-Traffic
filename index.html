@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Run</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Main Game Canvas -->
+        <canvas id="gameCanvas" width="400" height="750"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+            
+            <!-- Main Menu -->
+            <div id="main-menu" class="screen active">
+                <div class="glass-panel">
+                    <h1>🚦 Traffic Run 🚧</h1>
+                    <p>วิ่งหลบสิ่งกีดขวาง และตอบคำถามป้ายจราจร <br>เมื่อถึงปลายทางเพื่อปราบศัตรู!</p>
+                    <div class="game-info-badge">
+                        จำนานด่าน: <span style="color: var(--primary);">10 ด่าน</span> | สุ่มคำถามไม่ซ้ำกัน
+                    </div>
+                    <br>
+                    <button class="btn primary-btn" id="start-btn">เริ่มเล่นเกม</button>
+                    <div class="controls-info">
+                        <div><kbd>Space</kbd> หรือ <kbd>↑</kbd> : กระโดด</div>
+                        <div><kbd>↓</kbd> : สไลด์มุด</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HUD (Heads Up Display) -->
+            <div id="hud" class="screen">
+                <div class="stats">
+                    <div class="stat-box">ด่านที่: <span id="level-display">1</span> <span style="font-size: 0.8em; color: #aaa;">/ 10</span></div>
+                    <div class="stat-box">ระยะทาง: <span id="distance-display">0</span> ม.</div>
+                    <div class="stat-box">เป้าหมาย: <span id="target-display">100</span> ม.</div>
+                </div>
+                
+                <!-- Mobile Controls -->
+                <div class="mobile-controls">
+                    <button id="btn-slide" class="control-btn">▼ สไลด์</button>
+                    <button id="btn-jump" class="control-btn">▲ กระโดด</button>
+                </div>
+            </div>
+
+            <!-- Boss Phase (Quiz) -->
+            <div id="boss-screen" class="screen">
+                <div class="glass-panel quiz-panel">
+                    <h2 class="alert-text">⚠️ ศัตรูปรากฏตัว: ตอบคำถามเพื่อปราบมัน! ⚠️</h2>
+                    <div class="sign-container">
+                        <canvas id="signCanvas" width="160" height="160"></canvas>
+                    </div>
+                    <h3 id="question-text">ป้ายนี้มีความหมายว่าอย่างไร?</h3>
+                    <div class="options-container" id="options-container">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                    <div id="quiz-feedback" class="feedback-text line-clamp"></div>
+                </div>
+            </div>
+
+            <!-- Game Over -->
+            <div id="game-over-screen" class="screen">
+                <div class="glass-panel">
+                    <h1 class="danger-text" id="game-over-title">GAME OVER</h1>
+                    <h3 id="game-over-reason">คุณถูกสิ่งกีดขวางชน!</h3>
+                    <div class="final-stats-box">
+                        <p>ด่านที่ไปถึง: <span id="final-level">1</span></p>
+                        <p>ระยะทางรวม: <span id="final-distance">0</span> ม.</p>
+                    </div>
+                    <button class="btn danger-btn" id="restart-btn">เริ่มต้นใหม่</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
